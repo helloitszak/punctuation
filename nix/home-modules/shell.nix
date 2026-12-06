@@ -82,6 +82,9 @@
   # Zoxide, jump around.
   programs.zoxide.enable = true;
 
+  # Terminal file manager
+  programs.nnn.enable = true;
+
   home.sessionVariables = {
     LESS = "-F -g -i -M -R -S -w -X -z-4";
     # Allow unfree packages in ad-hoc `nix shell/run/develop`
