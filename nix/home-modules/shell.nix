@@ -117,6 +117,7 @@
     dust
     numbat
     jq
+    glow
     tree
     ipcalc
     fzf
