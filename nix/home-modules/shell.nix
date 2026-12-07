@@ -73,7 +73,7 @@
   # Better Grep
   programs.ripgrep.enable = true;
 
-  # This isn't in stable yet...
+  # GNU grep, with colored matches
   programs.grep.enable = true;
   programs.grep.colors = {
     mt = "37;45";
