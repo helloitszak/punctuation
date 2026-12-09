@@ -4,7 +4,7 @@
   ...
 }:
 # macOS-only conveniences. Everything here is a no-op on Linux hosts.
-lib.mkIf pkgs.stdenv.isDarwin {
+lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
   # Finder / Quick Look / new-tab helpers, ported from the old Prezto `osx`
   # functions to standalone executables (see nix/pkgs/macos-funcs).
   home.packages = [
