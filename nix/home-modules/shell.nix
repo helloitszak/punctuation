@@ -1,4 +1,4 @@
-{pkgs, config, ...}: {
+{pkgs, config, lib, ...}: {
   # Use XDG for everything... this will be important next version
   xdg.enable = true;
 
@@ -20,6 +20,18 @@
     enable = true;
     dotDir = "${config.xdg.configHome}/zsh";
     defaultKeymap = "emacs";
+
+    # hm-session-vars.sh only runs once per environment (guarded by
+    # __HM_SESS_VARS_SOURCED). Apps like Zed capture a login-shell env and pass
+    # that guard on to their terminals, which then skip the PATH additions.
+    # Add back any home.sessionPath entries that are missing, without
+    # reordering ones a parent environment already set.
+    envExtra = ''
+      for p in ${lib.concatMapStringsSep " " (p: ''"${p}"'') config.home.sessionPath}; do
+        (( ''${path[(Ie)$p]} )) || path=("$p" $path)
+      done
+      unset p
+    '';
 
     # Option+Left/Right move by word (iTerm sends \e[1;3D / \e[1;3C).
     initContent = ''

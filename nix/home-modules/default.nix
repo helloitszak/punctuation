@@ -15,6 +15,19 @@
 
   nix = {
     registry.nixpkgs.flake = nixpkgs;
+
+    registry.nixpkgs-unstable = {
+      from = {
+        id = "nixpkgs-unstable";
+        type = "indirect";
+      };
+      to = {
+        owner = "NixOS";
+        ref = "nixpkgs-unstable";
+        repo = "nixpkgs";
+        type = "github";
+      };
+    };
   };
 
   nixpkgs = {
